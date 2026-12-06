@@ -1,0 +1,39 @@
+# Smithery configuration for Passagens e Milhas
+# Schema: https://smithery.ai/docs/build/project-config
+# Remote HTTP MCP — server hosted at https://api.mcp.ai/p_flights_miles
+
+name: flights_miles-mcp
+displayName: "Passagens e Milhas"
+description: >
+  **Passagem em dinheiro ou em milhas? A conta pronta dentro do seu ChatGPT ou Claude.** Numa busca só, o preço em reais com link de compra e as opções em milhas por programa (Smiles, LATAM Pass, Livelo, AAdvantage e programas estrangeiros), casadas voo a voo. Diga quanto te custa o milheiro de cada programa e ele mostra a opção mais barata em reais. Dados de milhas: seats.aero. Preços em dinheiro: Kiwi.com.
+
+version: 0.1.0
+license: MIT
+homepage: https://github.com/mcp-dir/flights_miles-mcp
+repository: https://github.com/mcp-dir/flights_miles-mcp
+
+tags:
+  - viagem
+  - passagens
+  - milhas
+  - smiles
+  - latam-pass
+  - travel
+  - flights
+  - award-travel
+  - points
+  - read-only
+
+# Remote HTTP MCP — sem startCommand local (servidor já hospedado)
+startCommand:
+  type: http
+  url: https://api.mcp.ai/p_flights_miles
+
+auth:
+  type: oauth2
+  resourceMetadataUrl: https://api.mcp.ai/p_flights_miles/.well-known/oauth-protected-resource
+  fallback:
+    type: agent-auth
+    description: >
+      Para clientes sem OAuth 2.1. O agente expõe uma tool authenticate(token).
+      Usuário gera o JWT em https://app.mcp.ai/agent-auth e cola no chat.

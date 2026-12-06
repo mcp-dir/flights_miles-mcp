@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mcp-dir/flights_miles-mcp",
+  "title": "Flights & Miles (cash vs. award)",
+  "description": "Cash fares vs. award miles for the same flight, with the break-even price per 1,000 miles.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/mcp-dir/flights_miles-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.mcp.ai/p_flights_miles"
+    }
+  ]
+}
